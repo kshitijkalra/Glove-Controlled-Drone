@@ -1,6 +1,6 @@
 # Glove-Controlled Drone
 
-A gesture-controlled quadcopter project developed as part of Experiential Learning at RV College of Engineering. The system translates wrist pitch and roll into drone motion using an IMU-equipped glove, wireless communication, flight simulation, and an ESP32-based physical quadcopter prototype.
+A gesture-controlled quadcopter project. The system translates wrist pitch and roll into drone motion using an IMU-equipped glove, wireless communication, flight simulation, and an ESP32-based physical quadcopter prototype.
 
 ![Physical glove-controlled quadcopter prototype](docs/images/drone_prototype.png)
 

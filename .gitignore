@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.vscode/
+*.tlog
+*.BIN
+*.bin
+*.exe
+.env
+secrets.h
+build/

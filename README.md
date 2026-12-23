@@ -116,7 +116,8 @@ Each Arduino sketch is in its own directory with a matching name. Open sketches 
 
 ## Motor output and safe bench testing
 
-**Both motor-driving sketches are configured with `ENABLE_MOTORS true` at the project team's request.** This permits actual motor actuation once the controller is armed or when the automatic motor-test sketch runs. It does not establish flight readiness.
+**The drone flight controller has motor outputs disabled by default (`ENABLE_MOTORS false`) for safe dry-run testing.
+The standalone motor-test firmware has motor outputs enabled by default (`ENABLE_MOTORS true`). Remove all propellers before running any powered motor test.
 
 | Setting | Behavior |
 |---|---|

@@ -102,6 +102,98 @@ README.md
 
 Each Arduino sketch is in its own directory with a matching name. Open sketches individually rather than combining them into one sketch.
 
+## How to Run the Simulation
+
+### Prerequisites
+
+- Ubuntu or WSL2
+- ArduPilot SITL
+- Gazebo and the [ArduPilot Gazebo plugin](https://github.com/ArduPilot/ardupilot_gazebo), built in `~/ardupilot_gazebo`
+- Python 3
+- ESP32 glove controller
+
+### 1. Set Up the Glove
+
+| Connection | ESP32 Pin |
+|---|---|
+| MPU6050 SDA | GPIO 21 |
+| MPU6050 SCL | GPIO 22 |
+| Calibration button | GPIO 4 |
+| Takeoff/landing button | GPIO 18 |
+
+Both buttons connect to GND using internal pull-ups.
+
+In `glove_udp_transmitter.ino`, configure your Wi-Fi name, password and laptop IP address locally, then upload the firmware. The glove and laptop must be on the same network. Communication uses UDP port 3333.
+
+Do not upload your personal Wi-Fi credentials to GitHub.
+
+**WSL2 with mirrored networking (Windows 11 22H2 or later):**
+
+Add this to `%UserProfile%\.wslconfig`:
+
+```ini
+[wsl2]
+networkingMode=mirrored
+```
+
+Restart WSL from PowerShell:
+
+```powershell
+wsl --shutdown
+```
+
+Use your Windows Wi-Fi IP address as the laptop IP. If inbound UDP traffic is blocked, the following optional firewall rule can be used in administrator PowerShell on a trusted network. Replace the placeholder with your ESP32's local IP address.
+
+```powershell
+New-NetFirewallHyperVRule -Name GloveUDP -DisplayName "Glove UDP" -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -Protocol UDP -LocalPorts 3333 -RemoteAddresses "YOUR_ESP32_IP" -Action Allow
+```
+
+### 2. Start Gazebo
+
+From the repository folder:
+
+```bash
+export GZ_SIM_SYSTEM_PLUGIN_PATH=$HOME/ardupilot_gazebo/build:$GZ_SIM_SYSTEM_PLUGIN_PATH
+export GZ_SIM_RESOURCE_PATH=$HOME/ardupilot_gazebo/models:$HOME/ardupilot_gazebo/worlds:$GZ_SIM_RESOURCE_PATH
+
+gz sim -v4 -r simulation/gazebo/city_fast6.sdf
+```
+
+### 3. Start ArduPilot SITL
+
+In a second terminal, from the repository folder:
+
+```bash
+sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --console --add-param-file="$PWD/simulation/gazebo/sitl_parameters.parm"
+```
+
+### 4. Start the Python Controller
+
+In a third terminal, from the repository folder:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r simulation/bridge/requirements.txt
+python3 simulation/bridge/mavlink_controller.py
+```
+
+The controller connects to `tcp:127.0.0.1:5762`. Change `CONNECT` if your SITL uses a different endpoint.
+
+### 5. Fly the Simulated Drone
+
+- Keep the glove flat and still during startup calibration.
+- Use the calibration button to recalibrate if needed.
+- Wait for GPS and EKF initialization to complete.
+- Press the takeoff button.
+- Tilt the glove to move the simulated drone.
+- Press the takeoff/landing button again to land.
+
+### Important Notes
+
+- These settings are for simulation only. Never load the SITL parameter file onto a physical drone.
+- Model paths and network settings may differ between systems.
+- These steps have not yet been independently tested from a fresh clone.
 ## Configuration and reproducibility
 
 - In the simulation glove sketch, the Wi-Fi SSID, password and laptop IP are placeholders. Restore your own values locally, not in a public commit.

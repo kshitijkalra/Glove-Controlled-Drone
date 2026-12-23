@@ -208,8 +208,7 @@ The controller connects to `tcp:127.0.0.1:5762`. Change `CONNECT` if your SITL u
 
 ## Motor output and safe bench testing
 
-**The drone flight controller has motor outputs disabled by default (`ENABLE_MOTORS false`) for safe dry-run testing.
-The standalone motor-test firmware has motor outputs enabled by default (`ENABLE_MOTORS true`). Remove all propellers before running any powered motor test.
+**Motor outputs are disabled by default in the drone flight controller (`ENABLE_MOTORS false`) but enabled in the standalone motor test (`ENABLE_MOTORS true`). Remove all propellers before running any powered motor test.**
 
 | Setting | Behavior |
 |---|---|

@@ -23,7 +23,7 @@
 // false = dry run: motor outputs stay off; computed motor values are printed.
 // Before flashing/testing with propellers fitted, set false AND disconnect motor power.
 // This experimental controller has not been independently validated for free flight.
-#define ENABLE_MOTORS true
+#define ENABLE_MOTORS false
 
 // Motor order: 0 = front-right, 1 = front-left, 2 = rear-left, 3 = rear-right
 // Each pin goes to the IN1 or IN4 of a DRV8833 channel (IN2 and IN3 tied to GND)
